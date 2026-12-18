@@ -181,9 +181,10 @@ class BenchmarkDataset(ABC):
     # a não ser com --all-categories)
     label_map: dict[str, str] = {}
 
-    def __init__(self, path: Path, limit: int | None = None, name: str | None = None):
+    def __init__(self, path: Path, limit: int | None = None, name: str | None = None, offset: int = 0):
         self.path = Path(path)
         self.limit = limit
+        self.offset = offset
         self.name = name or self.name
 
     @abstractmethod
@@ -192,7 +193,9 @@ class BenchmarkDataset(ABC):
 
     def load(self) -> list[Sample]:
         samples = []
-        for s in self._iter_samples():
+        for n, s in enumerate(self._iter_samples()):
+            if n < self.offset:
+                continue
             for g in s.gold:
                 if not (0 <= g.start <= g.end <= len(s.text)):
                     raise ValueError(f"Linha {s.id}: trecho {g} fora do texto (tamanho {len(s.text)})")
@@ -202,7 +205,8 @@ class BenchmarkDataset(ABC):
         return samples
 
     def describe(self) -> dict:
-        return {"name": self.name, "class": type(self).__name__, "path": str(self.path), "limit": self.limit}
+        return {"name": self.name, "class": type(self).__name__, "path": str(self.path),
+                "offset": self.offset, "limit": self.limit}
 
 
 class SpanListCSVDataset(BenchmarkDataset):
@@ -605,9 +609,9 @@ class BenchmarkRunner:
 # --------------------------------------------------------------------------- #
 GLINER_DIR = DATA_DIR / "gliner-opf-ptbr-pii-bench-v1 "  # o nome da pasta termina com espaço
 
-DATASETS: dict[str, Callable[[int | None], BenchmarkDataset]] = {
-    "gliner-opf-ptbr-full": lambda limit: GlinerOpfPtbrDataset(
-        GLINER_DIR / "dataset.csv", limit, "gliner-opf-ptbr-full"),
+DATASETS: dict[str, Callable[[int | None, int], BenchmarkDataset]] = {
+    "gliner-opf-ptbr-full": lambda limit, offset: GlinerOpfPtbrDataset(
+        GLINER_DIR / "dataset.csv", limit, "gliner-opf-ptbr-full", offset),
 }
 
 SYSTEMS: dict[str, Callable[[argparse.Namespace], AnonymizerSystem]] = {
@@ -622,6 +626,7 @@ def main() -> None:
                     help="base(s) a avaliar; repita a opção para várias (padrão: gliner-opf-ptbr)")
     ap.add_argument("--system", default="engine", choices=list(SYSTEMS))
     ap.add_argument("--limit", type=int, help="máximo de linhas por base")
+    ap.add_argument("--offset", type=int, default=0, help="pula as primeiras N linhas de cada base")
     ap.add_argument("--threshold", type=float, default=0.8,
                     help="fração mínima dos caracteres de cada entidade que precisa ficar sob placeholder")
     ap.add_argument("--output-dir", default=str(RESULTS_DIR))
@@ -639,7 +644,7 @@ def main() -> None:
                              only_failures=args.only_failures, all_categories=args.all_categories)
 
     for name in args.dataset or ["gliner-opf-ptbr-full"]:
-        report, out = runner.run(DATASETS[name](args.limit))
+        report, out = runner.run(DATASETS[name](args.limit, args.offset))
         m = report["metrics"]
         print(f"  linhas corretas:        {m['rows_correct']}/{m['rows_total']} ({m['rows_correct_rate']:.1%})")
         print(f"  linhas exatas:          {m['rows_exact']}/{m['rows_total']} ({m['rows_exact_rate']:.1%})")

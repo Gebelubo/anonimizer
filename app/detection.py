@@ -145,6 +145,40 @@ GENERIC_PLACE_WORDS = {"bairro", "municipio", "cidade", "estado", "distrito", "i
                        "capital", "sitio", "fazenda", "casa", "apartamento", "predio", "condominio"}
 NOT_A_PERSON = {"deus", "senhor", "jesus cristo", "nossa senhora", "espirito santo"}
 
+# Words that are never personal data on their own, even when capitalized: greetings,
+# interjections, verbs that open a sentence, holidays. spaCy often tags them as PER/ORG.
+NEVER_ENTITY = {norm(x) for x in (
+    "oi olá ola opa eai e aí alô alo bom dia boa tarde boa noite prezado prezada prezados caro cara "
+    "bora vamos valeu obrigado obrigada abraço abraços beijo beijos atenciosamente att "
+    "declaro informo solicito venho confirmo autorizo certifico atesto requeiro segue anexo "
+    "páscoa carnaval réveillon reveillon ano novo dia das mães dia dos pais finados "
+    "covid pix whatsapp instagram facebook tiktok youtube google amazon "
+    "tais nascimento paixão saúde remédios cpfs brasil".split()
+)} | {"bom dia", "boa tarde", "boa noite", "ano novo", "dia das maes", "dia dos pais", "virgem maria",
+      "recursos humanos", "departamento de atendimento", "de nascimento", "data de nascimento"}
+
+# Public bodies, parties, document names and big clubs: names of organizations everyone
+# knows, not data about a person. Hiding them only removes context from the text.
+PUBLIC_ENTITIES = {norm(x) for x in (
+    # document names (the word, not the number)
+    "cpf", "rg", "cnh", "pis", "pasep", "nis", "nit", "cep", "cnpj", "ctps", "cns", "cid", "cid-10", "cid-9",
+    # public bodies and services
+    "sus", "inss", "ibge", "receita federal", "detran", "stf", "stj", "tse", "tre", "trt", "tst",
+    "ministério público", "ministério da saúde", "polícia federal", "polícia militar", "polícia civil",
+    "defensoria pública", "caixa econômica federal", "banco do brasil", "petrobras", "correios",
+    "anvisa", "anatel", "procon", "senado", "senado federal", "câmara dos deputados", "congresso nacional",
+    "governo federal", "prefeitura", "planalto", "itamaraty", "onu", "oms", "unesco", "fifa", "cbf",
+    "enem", "fies", "prouni", "bolsa família", "fgts", "mei", "cut", "une", "mst",
+    # political parties
+    # ("PR" is also Paraná; "Novo", "Rede", "Dem" are common words: not listed)
+    "pt", "psdb", "mdb", "pmdb", "pl", "psol", "pdt", "psb", "pp", "psd",
+    "pcdob", "pc do b", "pcb", "pstu", "republicanos", "união brasil", "ptb", "pv", "psl", "pmn", "pco",
+    # big football clubs (only names that are not also a person, a place or a common word)
+    "flamengo", "corinthians", "palmeiras", "são paulo fc", "santos fc", "vasco da gama",
+    "fluminense", "botafogo", "grêmio", "cruzeiro", "atlético mineiro", "náutico",
+    "athletico paranaense", "coritiba", "atlético goianiense", "paysandu", "chapecoense",
+)}
+
 _STOPWORDS = None
 
 
@@ -385,10 +419,20 @@ STRONG_PERSON_CUES = re.compile(
         r"requerente\s*:", r"autor\s*:", r"réu\s*:", r"testemunha\s*:", r"contato\s*:",
     ]) + r"\s*", re.IGNORECASE)
 
+# a title or a greeting followed by a capitalized word: that word is a name, even when it is
+# also a city ("Sr. Vitória") or not in any list ("Oi Jalise Balcervi")
+TITLE_PERSON_CUES = re.compile(
+    r"(?:\b" + _alt([
+        r"sr\.?", r"sra\.?", r"srta\.?", r"senhor", r"senhora", r"dona", r"dr\.?", r"dra\.?",
+        r"doutor", r"doutora", r"prof\.?", r"profa\.?", r"professor", r"professora",
+    ]) + r"|(?:^|(?<=[\n.!?]))\s*" + _alt([
+        r"oi", r"olá", r"ola", r"e\s+aí", r"e\s+ai", r"eai", r"fala", r"alô", r"bom\s+dia", r"boa\s+tarde",
+        r"boa\s+noite", r"prezad[oa]", r"car[oa]", r"querid[oa]", r"hey", r"hello", r"hi",
+    ]) + r"\s*,?)\s+", re.IGNORECASE)
+
 WEAK_PERSON_CUES = re.compile(
     r"\b" + _alt([
-        r"sr\.?", r"sra\.?", r"srta\.?", r"senhor", r"senhora", r"dona", r"seu", r"dr\.?", r"dra\.?",
-        r"doutor", r"doutora", r"prof\.?", r"profa\.?", r"professor", r"professora",
+        r"seu",
         r"eu\s+sou\s+(?:o|a)", r"sou\s+(?:o|a)", r"chamad[oa]", r"conhecid[oa]\s+como",
         r"filh[oa]\s+de", r"esposa", r"esposo", r"marido", r"mulher", r"namorad[oa]",
         r"irmã", r"irmão", r"pai", r"mãe", r"avó", r"avô", r"tia", r"tio", r"prim[oa]",
@@ -424,14 +468,29 @@ STREET = re.compile(
     r"\b(?:rua|r\.|avenida|av\.?|travessa|tv\.|alameda|al\.|praça|pça\.?|rodovia|estrada|"
     r"largo|beco|viela|vila|conjunto|cj\.?|quadra|qd\.?|sítio|fazenda|loteamento)\s+"
     r"(?:[^\W\d_][\w.'’-]*\s*){1,7}?"
-    r"(?:,?\s*(?:n[º°o.]?\s*|número\s*)?\d{1,6}[a-zA-Z]?\b"
-    r"(?:\s*[,-]?\s*(?:apto\.?|apartamento|ap\.?|casa|bloco|bl\.?|sala|lote|andar|torre)\s*[\w-]+)*)",
+    r"(?:,?\s*(?:n[º°o.]?\s*|número\s*|casa\s+)?\d{1,6}[a-zA-Z]?\b(?![.,-]\d)"
+    r"(?:\s*[,-]?\s*(?:apto\.?|apartamento|ap\.?|casa|bloco|bl\.?|sala|lote|andar|torre)\s*[\w-]+)*"
+    r"(?:\s*,?\s*(?:s/n|s\.\s?n\.|sem\s+n[uú]mero)\b)?)",
     re.IGNORECASE,
 )
 STREET_NO_NUMBER = re.compile(
-    r"\b(?:Rua|R\.|Avenida|Av\.?|Travessa|Alameda|Praça|Rodovia|Estrada|Largo)\s+"
+    r"\b(?:Rua|R\.|Avenida|Av\.?|Travessa|Alameda|Praça|Rodovia|Estrada|Largo|Via)\s+"
     r"(?:(?:d[aoe]s?|e)\s+)?[A-ZÀ-Ú][\w'’-]*(?:\s+(?:(?:d[aoe]s?|e)\s+)?[A-ZÀ-Ú0-9][\w'’-]*)*"
+    # "Rua X, s/n" / "Rua X, sem número" / "Rua X, casa 12" / "Via X, 7148"
+    r"(?:\s*,?\s*(?:[Ss]/[Nn]\b|[Ss]\.\s?[Nn]\.|sem\s+n[uú]mero\b|casa\s+\d{1,6}\b|"
+    r"(?:n[º°o.]\s*)?\d{1,6}[a-zA-Z]?\b(?![.,-]\d)))?"
 )
+# neighborhood right after an address: "Rua X, 120, Centro," / "Rua X, s/n, Vila Nova."
+NEIGHBORHOOD_AFTER = re.compile(
+    r"\s*[,–-]\s*((?:Bairro\s+)?[A-ZÀ-Ú][\wà-ú'’-]*(?:\s+(?:d[aoe]s?\s+)?[A-ZÀ-Ú][\wà-ú'’-]*){0,3})"
+    r"(?=\s*(?:[,.;)\n]|$|\s-\s))"
+)
+# state abbreviations standing alone: "de SP", "em GO", "4121, PR", "Campinas/SP"
+UF_ALONE = re.compile(
+    r"(?:\b(?:de|em|do|da|no|na|para|pra|ao|à|ate|até|estado|UF:?)\s+|,\s*|/\s*|\s-\s)([A-Z]{2})(?![\w-])"
+)
+# "no Centro", "do Centro": the neighborhood every city has
+CENTRO = re.compile(r"\b(?:no|do|ao|pelo|bairro)\s+(Centro)\b(?!\s+[a-zà-ú])")
 COMPANY_SUFFIX = re.compile(
     r"\b(?:[A-ZÀ-Ú0-9][\w&'’.-]*\s+){0,5}?[A-ZÀ-Ú0-9][\w&'’.-]*\s+"
     r"(?:Ltda\.?|LTDA\.?|S\.?/?A\.?|EIRELI|Eireli|ME|EPP|Inc\.?|Corp\.?|Cia\.?)(?!\w)"
@@ -464,24 +523,40 @@ class ContextDetector:
             return len(tokens)
 
         # people
-        for rx, level in ((STRONG_PERSON_CUES, "strong"), (WEAK_PERSON_CUES, "weak"),
-                          (GENERIC_PERSON_CUES, "generic")):
+        for rx, level in ((STRONG_PERSON_CUES, "strong"), (TITLE_PERSON_CUES, "title"),
+                          (WEAK_PERSON_CUES, "weak"), (GENERIC_PERSON_CUES, "generic")):
             for m in rx.finditer(text):
                 i = index_after(m.end())
                 if i >= len(tokens) or text[m.end() : tokens[i].start].strip(" \t\n") != "":
                     continue
                 if level == "generic" and name_strength(tokens[i].n) is None:
                     continue
-                span = self._name_from(text, tokens, i, level == "strong", stop)
+                strong = level == "strong"
+                if level == "title":
+                    t0 = tokens[i]
+                    if t0.n in stop or t0.n in NEVER_ENTITY or t0.n in TITLES:
+                        continue
+                    # "Sr. Vitória" / "Oi Jalise": capitalized word after a title or greeting is a name;
+                    # in lowercase ("dona francisca") the usual checks for a weak cue apply
+                    strong = t0.cap and not t0.text.isupper()
+                span = self._name_from(text, tokens, i, strong, stop)
                 if span:
                     a, b, score = span
                     out.append(Entity(tokens[a].start, tokens[b].end, "PERSON", score, self.name))
 
-        # addresses
-        for m in STREET.finditer(text):
-            out.append(Entity(m.start(), m.end(), "ADDRESS", 0.85, self.name))
-        for m in STREET_NO_NUMBER.finditer(text):
-            out.append(Entity(m.start(), m.end(), "ADDRESS", 0.7, self.name))
+        # addresses (and the neighborhood written right after them)
+        ufs = resources()[3]
+        for rx, score in ((STREET, 0.85), (STREET_NO_NUMBER, 0.7)):
+            for m in rx.finditer(text):
+                out.append(Entity(m.start(), m.end(), "ADDRESS", score, self.name))
+                nb = NEIGHBORHOOD_AFTER.match(text, m.end())
+                if nb and nb.group(1) not in ufs and norm(nb.group(1)) not in stop:
+                    out.append(Entity(nb.start(1), nb.end(1), "LOCATION", 0.7, self.name))
+        for m in UF_ALONE.finditer(text):
+            if m.group(1) in ufs:
+                out.append(Entity(m.start(1), m.end(1), "LOCATION", 0.75, self.name))
+        for m in CENTRO.finditer(text):
+            out.append(Entity(m.start(1), m.end(1), "LOCATION", 0.6, self.name))
 
         # places
         for m in LOCATION_CUES.finditer(text):
@@ -818,7 +893,7 @@ def combine(by_source: dict[str, list[Entity]], text: str,
         end = max(e.end for e in members)
         if winner in NER_TYPES:
             start, end = _trim(text, start, end, winner)
-            if end <= start:
+            if end <= start or _not_personal(text, start, end, winner, g):
                 continue
         # a one-word LOCATION seen only by spaCy and not in the IBGE lists is usually a
         # button or menu item ("Clique em Salvar"): drop it
@@ -835,7 +910,52 @@ def combine(by_source: dict[str, list[Entity]], text: str,
                 if not any(f.start <= e.start and e.end <= f.end for f in final):
                     final.append(Entity(e.start, e.end, e.entity_type, e.score, e.source))
     final.sort(key=lambda e: e.start)
-    return _without_overlaps(final, text)
+    return _extend_people(_without_overlaps(final, text), text)
+
+
+def _not_personal(text, start, end, etype, group) -> bool:
+    """Spans that look like a name/place/organization but are not data about a person."""
+    n = " ".join(norm(text[start:end]).split())
+    if n in NEVER_ENTITY or " ".join(w for w in n.split() if w not in CONNECTORS) in NEVER_ENTITY:
+        return True
+    if n in PUBLIC_ENTITIES:
+        return True
+    tk = tokenize(text[start:end])
+    if len(tk) == 1:
+        # one capitalized word that opens a sentence and is an ordinary word ("Para", "Oi"),
+        # unless a structured detector (fields, patterns, context) vouches for it
+        first = tokenize(text[: end])[-1] if tk else None
+        strong = {e.source for e in group} & {"fields", "patterns", "context"}
+        if first and first.sentence_start and tk[0].n in stopwords() and not strong:
+            return True
+    return False
+
+
+def _extend_people(entities, text):
+    """Grow a PERSON span over parts of the name the detectors missed:
+    "Chimenes [Oliveira]" -> "[Chimenes Oliveira]" (unknown first name before a surname),
+    "dos [Santos Silva]" -> "[dos Santos Silva]" (particle that belongs to the surname)."""
+    stop = stopwords()
+    for idx, e in enumerate(entities):
+        if e.entity_type != "PERSON":
+            continue
+        inner = tokenize(text[e.start:e.end])
+        if not inner or not is_surname(inner[0].n):
+            continue
+        limit = entities[idx - 1].end if idx > 0 else 0
+        before = [t for t in tokenize(text[:e.start]) if t.start >= limit][-2:]
+        if before and only_space_between(text, before[-1], Token(e.start, e.end, "", "", False, False)):
+            t = before[-1]
+            if t.n in NAME_CONNECTORS:
+                e.start = t.start  # particle
+                if len(before) == 2 and only_space_between(text, before[0], t):
+                    t = before[0]
+                else:
+                    continue
+            if (t.cap and not t.text.isupper() and t.n not in stop and t.n not in NOT_DATA
+                    and t.n not in NEVER_ENTITY and not place_at([t], 0) and len(t.text) >= 3):
+                e.start = t.start
+    return entities
 
 
 def _trim(text, start, end, etype):

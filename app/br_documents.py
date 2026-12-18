@@ -38,6 +38,12 @@ def is_valid_cns(number: str) -> bool:
     return sum(int(c) * w for c, w in zip(d, range(15, 0, -1))) % 11 == 0
 
 
+def luhn_ok(number: str) -> bool:
+    """Check digit of payment cards."""
+    d = [int(c) for c in digits(number)][::-1]
+    return bool(d) and sum(x if i % 2 == 0 else (x * 2 - 9 if x > 4 else x * 2) for i, x in enumerate(d)) % 10 == 0
+
+
 def is_valid_rg_sp(number: str) -> bool:
     """RG from São Paulo has a check digit (others states do not, so they are format-only)."""
     s = re.sub(r"[^\dxX]", "", number).upper()
@@ -66,6 +72,7 @@ CONTEXT = {
     "LICENSE_PLATE": r"placa|ve[ií]culo|carro|moto|autom[oó]vel",
     "PHONE": r"tel|fone|celular|cel\b|whats|zap|contato|ligar|liga",
     "BANK_ACCOUNT": r"ag[eê]ncia|ag\.|conta|c/c|cc\b|banco",
+    "CREDIT_CARD": r"cart[aã]o|cr[eé]dito|d[eé]bito|visa|master|elo\b|amex|hipercard|pagamento",
 }
 CONTEXT_RE = {k: re.compile(v, re.IGNORECASE) for k, v in CONTEXT.items()}
 WINDOW = 40  # characters before the number that are inspected
@@ -87,6 +94,14 @@ RE_CNS = re.compile(B + r"(?:\d{3}\s\d{4}\s\d{4}\s\d{4}|\d{15})" + E)
 RE_VOTER = re.compile(B + r"(?:\d{4}\s\d{4}\s\d{4}|\d{12})" + E)
 RE_CPF = re.compile(B + r"(?:\d{3}\.\d{3}\.\d{3}-\d{2}|\d{3}\s\d{3}\s\d{3}\s\d{2}|\d{11})" + E)
 RE_PIS = re.compile(B + r"\d{3}\.\d{5}\.\d{2}-\d" + E)
+# other groupings of the same 11 digits seen in forms ("123.4567.890-1"); no other
+# Brazilian document is written this way
+RE_PIS_LOOSE = re.compile(B + r"\d{3}\.\d{4}\.\d{3}-\d" + E)
+# card numbers grouped as printed on the card: 4-4-4-4 (Visa/Master/Elo) or 4-6-5 (Amex)
+RE_CARD = re.compile(B + r"(?:\d{4}([ .-])\d{4}\1\d{4}\1\d{4}|\d{4}([ .-])\d{6}\2\d{5})" + E)
+# "(DD) NNNN-NNNN" / "(DD) NNNNN-NNNN": the parentheses and the dash make it a phone even
+# when the first digit does not follow the current numbering plan (old mobiles, typos)
+RE_PHONE_FORMATTED = re.compile(r"(?<![\w])\(([1-9][1-9])\)\s?\d{4,5}-\d{4}(?![\w])")
 RE_CEP = re.compile(B + r"(?:\d{5}-\d{3}|\d{2}\.\d{3}-\d{3})" + E)
 RE_CEP_DIGITS = re.compile(B + r"\d{8}" + E)
 RE_RG = re.compile(B + r"\d{1,2}\.\d{3}\.\d{3}-?[\dxX]" + E)
@@ -141,6 +156,15 @@ def find(text: str) -> list[Match]:
     for m in RE_PIS.finditer(text):
         if free(*m.span()) and brutils.is_valid_pis(digits(m.group())):
             add(m.start(), m.end(), "PIS", 0.9)
+    for m in RE_PIS_LOOSE.finditer(text):
+        if free(*m.span()):
+            add(m.start(), m.end(), "PIS", 0.85 if has_context(text, m.start(), "PIS") else 0.6)
+
+    # Luhn is not required: a mistyped card number is still a card number
+    for m in RE_CARD.finditer(text):
+        if free(*m.span()):
+            ok = luhn_ok(digits(m.group()))
+            add(m.start(), m.end(), "CREDIT_CARD", 0.9 if ok or has_context(text, m.start(), "CREDIT_CARD") else 0.7)
 
     # A number in the exact format right after its keyword is hidden even when the check
     # digit is wrong: a typo in a document is still personal data.
@@ -202,6 +226,10 @@ def find(text: str) -> list[Match]:
             add(m.start(), m.end(), "PHONE", 0.9 if ctx or not m.group().isdigit() else 0.6)
         elif len(d) in (8, 9) and ("-" in m.group() or " " in m.group().strip()) and ctx:
             add(m.start(), m.end(), "PHONE", 0.7)  # number without area code
+
+    for m in RE_PHONE_FORMATTED.finditer(text):
+        if free(*m.span()):
+            add(m.start(), m.end(), "PHONE", 0.85)
 
     for m in RE_BANK.finditer(text):
         g = 1 if m.group(1) else 2

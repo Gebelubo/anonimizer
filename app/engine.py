@@ -291,8 +291,16 @@ class Anonymizer:
             original = text[e.start:e.end]
             replacement[_key(e.entity_type, original)] = self.replacement(e.entity_type, original, mode, pseudonyms)
 
+        def lookup(etype, s):
+            # Presidio merges neighbouring entities of the same type ("irmã" + "Nonata Souza"),
+            # so the text it hands over may not be one we saw: make its replacement now
+            k = _key(etype, s)
+            if k not in replacement:
+                replacement[k] = self.replacement(etype, s, mode, pseudonyms)
+            return replacement[k]
+
         def operator(etype):
-            return OperatorConfig("custom", {"lambda": lambda s, _t=etype: replacement[_key(_t, s)]})
+            return OperatorConfig("custom", {"lambda": lambda s, _t=etype: lookup(_t, s)})
 
         out = self.presidio.anonymize(
             text=text,

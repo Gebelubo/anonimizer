@@ -44,10 +44,10 @@ A estratégia de detecção combina múltiplas fontes para ampliar a cobertura d
 
 | Detector | Funcionamento |
 | --- | --- |
-| `patterns` | Detecta entidades com formatos conhecidos utilizando reconhecedores do Presidio e regras de padrões, como e-mails, cartões, IPs, URLs e datas. |
+| `patterns` | Detecta entidades com formatos conhecidos utilizando reconhecedores do Presidio e regras de padrões, como e-mails, cartões, IPs, URLs e datas, além dos documentos brasileiros (`br_documents.py`). |
 | `fields` | Identifica informações associadas a campos estruturados ou rótulos presentes no texto. |
 | `secrets` | Busca informações relacionadas a credenciais e outros segredos. |
-| `context` | Utiliza indícios contextuais para reconhecer informações cuja identificação depende das palavras ao redor. |
+| `context` | Utiliza indícios contextuais para reconhecer informações cuja identificação depende das palavras ao redor, como "meu nome é …", "Sr. …", "moro em …", "Rua … 123". |
 | `gazetteer` | Utiliza listas de palavras e recursos linguísticos para auxiliar na identificação de entidades. |
 | `spacy` | Emprega reconhecimento de entidades nomeadas (NER) para identificar entidades em linguagem natural. |
 | `spacy_truecase` | Complementa o reconhecimento de entidades do spaCy considerando a capitalização do texto. |
@@ -58,6 +58,32 @@ A estratégia de detecção combina múltiplas fontes para ampliar a cobertura d
 Os sete primeiros detectores compõem a configuração padrão. Os três últimos são opcionais e ficam desabilitados por padrão.
 
 Todos os detectores recebem o texto original. Seus resultados são encaminhados à função de consolidação `D.combine()`, juntamente com as zonas de rótulos identificadas por `S.label_zones()`. A consolidação ocorre antes da aplicação das preferências de ocultação e da etapa de substituição.
+
+### Regras de formato e de contexto
+
+Além dos validadores de dígito verificador, o motor reconhece formatos que aparecem em documentos reais mesmo quando o número não é válido. Um número digitado errado continua sendo um dado pessoal.
+
+| Tipo | Regra |
+| --- | --- |
+| PIS | Formato oficial `123.45678.90-1` com dígito verificador válido, ou com a palavra PIS/NIS/NIT por perto. O agrupamento alternativo `123.4567.890-1` também é aceito. |
+| Cartão | Números agrupados como impressos no cartão: 4-4-4-4 (Visa, Master, Elo) ou 4-6-5 (Amex). O algoritmo de Luhn e palavras como "cartão" e "crédito" só aumentam a confiança. |
+| Telefone | Números no plano atual de numeração e também `(DD) NNNN-NNNN` / `(DD) NNNNN-NNNN` com qualquer primeiro dígito, como celulares antigos de 8 dígitos. |
+| Endereço | `Rua/Avenida/Travessa/Via … , 123`, incluindo `casa 12`, `s/n` e `sem número`. O bairro escrito logo depois do número também é ocultado ("Rua X, 120, Centro"). |
+| Estado | Siglas isoladas depois de preposição, vírgula, barra ou da palavra "estado": "de SP", "em GO", "Campinas/SP", "estado AM". |
+| Pessoa | Palavra com inicial maiúscula depois de um título ou cumprimento é tratada como nome, mesmo que também seja nome de cidade ou não esteja nas listas: "Sr. Vitória", "Oi Jalise Balcervi", "E aí, Nathallia". Um nome desconhecido logo antes de um sobrenome conhecido ("Chimenes Oliveira") e as partículas do sobrenome ("dos Santos Silva") entram no mesmo trecho. |
+
+### O que não é ocultado
+
+Para não apagar contexto sem necessidade, a consolidação descarta trechos que parecem nomes, mas não são dados sobre uma pessoa:
+
+- saudações, interjeições e verbos que abrem frases, que o spaCy costuma marcar como pessoa ou organização: "Oi", "Olá", "Bora", "Declaro", "Prezado";
+- uma única palavra comum no início da frase ("Para", "Oi"), a menos que um detector estruturado (`patterns`, `fields` ou `context`) a confirme;
+- feriados e palavras genéricas: "Páscoa", "Carnaval", "Recursos Humanos";
+- entidades públicas conhecidas: nomes de documentos (a palavra "CPF", não o número), órgãos públicos (SUS, INSS, Receita Federal), partidos políticos e grandes clubes de futebol.
+
+Nomes de clubes ou partidos que também são nomes de pessoa, de lugar ou palavras comuns (Vitória, Bahia, Santa Cruz, e o partido Novo, além de "PR", que também é a sigla do Paraná) ficam fora dessa lista, para não deixar vazar uma pessoa ou um lugar.
+
+As listas ficam em `NEVER_ENTITY` e `PUBLIC_ENTITIES`, em `detection.py`.
 
 ### Processamento de linguagem natural
 
@@ -208,12 +234,68 @@ A configuração padrão utiliza detectores locais. Os reconhecedores de e-mail 
 
 Caso o detector SLM seja ativado, o processamento dependerá do endpoint configurado. Para manter o processamento local, deve-se utilizar um endpoint local e garantir que o serviço não encaminhe o conteúdo para terceiros. Modelos opcionais também podem exigir a instalação ou obtenção prévia de seus recursos.
 
+## Avaliação
+
+O script `test/run_benchmarks.py` mede o motor sobre bases de dados de PII anotadas. Para cada linha, o texto original é anonimizado e o texto devolvido é alinhado com o original, para descobrir onde cada placeholder `[…]` caiu. Esses trechos são comparados com os índices `start`/`end` do gabarito.
+
+```bash
+python test/run_benchmarks.py                            # base padrão, 5000 linhas
+python test/run_benchmarks.py --limit 500 --only-failures
+python test/run_benchmarks.py --offset 2500              # pula as primeiras 2500 linhas
+python test/run_benchmarks.py --all-categories           # conta também o que o motor não cobre
+python test/run_benchmarks.py --threshold 1.0            # cada entidade precisa sumir por inteiro
+python test/run_benchmarks.py --system dataset-pred      # linha de base: predições GLiNER gravadas na base
+```
+
+**Métrica principal:** `rows_correct_rate`, a fração de linhas em que todas as entidades do gabarito ficaram sob um placeholder. Por padrão, isso exige pelo menos 80% dos caracteres de cada entidade, sem contar espaços. O tipo do placeholder não conta: `[PESSOA]` no lugar de `first_name` está correto.
+
+**Métricas secundárias:**
+
+- `rows_exact_rate`: os placeholders caíram exatamente nos trechos do gabarito;
+- `entity_recall`: fração das entidades ocultadas;
+- `placeholder_precision`: fração dos placeholders que cobrem uma entidade do gabarito;
+- acerto por categoria e por rótulo.
+
+**Escopo:** só conta o que o anonimizador se propõe a fazer. Cada base traduz seus rótulos para os tipos do motor (`label_map`), e o motor declara os tipos que cobre, lidos de `engine.py` e do `config.json`. Entidades fora desse conjunto são ignoradas. É o caso das descrições em texto livre de religião, saúde ou opinião política (`personal_description_of_*`): o motor só as procura com o detector SLM ligado.
+
+**Resultado:** o JSON é salvo em `test/results/` e traz, para cada linha:
+
+- `text`: o texto original;
+- `expected`: o texto com o gabarito trocado por placeholders;
+- `obtained`: o texto devolvido pelo motor;
+- `leaked`: as entidades que vazaram;
+- `extra_placeholders`: os placeholders que não correspondem a nenhuma entidade do gabarito.
+
+Para adicionar outra base, crie uma subclasse de `BenchmarkDataset` e registre-a em `DATASETS`. Para avaliar outro anonimizador, crie uma subclasse de `AnonymizerSystem` e registre-a em `SYSTEMS`.
+
+### Resultados
+
+Base `arthrod/gliner-opf-ptbr-pii-bench-v1` (split `val_5k`, 5000 textos sintéticos em português), configuração padrão, modelo `pt_core_news_sm`:
+
+| | Antes das regras acima | Atual |
+| --- | --- | --- |
+| Linhas anonimizadas corretamente | 64% | **86,2%** |
+| Entidades ocultadas | 87% | **95,5%** |
+| Placeholders sobre o gabarito | 72% | **83,3%** |
+| PIS / cartão / telefone | 7% / 10% / 71% | 100% / 100% / 99,4% |
+| Pessoa / local / endereço | 97,7% / 78% / 69% | 98,8% / 89,7% / 75,4% |
+| RG, CPF, CEP, data, e-mail | 98–100% | 100% |
+
+As regras foram ajustadas olhando apenas as linhas 0–2499. Nas linhas 2500–4999, nunca inspecionadas, o resultado foi praticamente o mesmo (86,1% nas linhas não vistas, 86,2% na base inteira), o que indica que elas não foram decoradas para a base. Os conjuntos `evaluation/cases_*.jsonl` não pioraram em nenhuma métrica.
+
+Boa parte do que ainda falha vem do gabarito, e não do motor:
+
+- números soltos anotados como número do imóvel (anos, "2069 dias");
+- nomes e lugares reais que a base não marcou, que o motor oculta e o benchmark conta como placeholder a mais.
+
 ## Limitações e cuidados
 
 - Nenhum sistema de detecção garante a identificação de todas as informações pessoais ou sensíveis. Podem ocorrer falsos positivos e falsos negativos.
 - A substituição por marcadores não garante, isoladamente, a impossibilidade de reidentificação: informações contextuais remanescentes podem identificar uma pessoa.
 - A associação de nomes parciais a pseudônimos pode gerar correspondências incorretas.
 - Desabilitar categorias ou detectores pode aumentar a exposição de informações.
+- Descrições em texto livre de dados sensíveis (saúde, religião, opinião política, vida sexual) só são procuradas pelo detector SLM. Na configuração padrão, apenas campos rotulados ("Religião: …") e códigos CID são ocultados como dado sensível.
+- Nomes raros que aparecem sozinhos, sem título, cumprimento ou sobrenome conhecido, dependem do spaCy e podem passar. Os detectores opcionais `transformers` e `gliner` ajudam nesses casos.
 - Recomenda-se revisar o texto processado antes de compartilhá-lo e restringir o acesso ao texto original e aos mapeamentos de pseudônimos.
 
 O termo **anonimização total** identifica o modo de substituição implementado no software, e não uma garantia absoluta de irreversibilidade ou de conformidade regulatória.

@@ -29,6 +29,33 @@ over-masking.
 Internal types are English (`PERSON`, `LOCATION`, `CPF`…); `engine.DISPLAY_LABELS` maps them to
 the Portuguese labels written in the output (`PESSOA`, `LOCAL`…).
 
+After voting, `combine()` drops spans that are not data about a person (`_not_personal`):
+`NEVER_ENTITY` (greetings, sentence-opening verbs, holidays), `PUBLIC_ENTITIES` (document names,
+public bodies, parties, big clubs; names that are also people or places are left out on
+purpose) and a single stopword that opens a sentence unless `patterns`/`fields`/`context` back
+it. `_extend_people` then grows PERSON spans over an unknown first name before a known surname
+and over surname particles ("dos Santos").
+
+`br_documents.py` accepts some numbers whose check digit fails when the format is unambiguous
+(PIS `123.4567.890-1`, cards grouped 4-4-4-4 / 4-6-5, `(DD) NNNN-NNNN` phones): a mistyped
+document is still personal data. `ContextDetector` adds `TITLE_PERSON_CUES` (title or greeting +
+capitalized word), `NEIGHBORHOOD_AFTER` (neighborhood after a street address), `UF_ALONE`
+(state abbreviation after a preposition or comma) and `CENTRO`.
+
+`Anonymizer.process` builds a replacement on demand when Presidio merges two neighbouring
+entities of the same type and hands over a text that was never detected as one span (this used
+to raise `KeyError`).
+
+## Benchmark
+
+`../test/run_benchmarks.py` scores the engine on annotated PII datasets by aligning the
+anonymized text with the original and comparing where each placeholder landed with the gold
+`start`/`end`. Main metric: share of rows where every in-scope gold entity was hidden. Only
+categories the engine claims count (dataset `label_map` ∩ `EngineAnonymizer.supported_categories()`).
+See the Portuguese README for usage and current numbers. Tune rules on `--limit 2500` and check
+`--offset 2500`, and re-run `evaluation/evaluate.py` on the `cases_*.jsonl` sets: both must not
+get worse.
+
 ## PDF cost model
 
 * Text pages: docling-parse with word cells only (no AI models), one page in memory at a time.

@@ -1,0 +1,27 @@
+{"id": 1, "category": "credentials", "text": "Login: joao.silva | Senha: Tr0ub4dor&3", "entities": [{"text": "joao.silva", "type": "USERNAME"}, {"text": "Tr0ub4dor&3", "type": "SECRET"}], "ignore": []}
+{"id": 2, "category": "credentials", "text": "Seu código de verificação é 482913. Não compartilhe.", "entities": [{"text": "482913", "type": "SECRET"}], "ignore": []}
+{"id": 3, "category": "credentials", "text": "PIN do cartão: 0451", "entities": [{"text": "0451", "type": "SECRET"}], "ignore": []}
+{"id": 4, "category": "credentials", "text": "export OPENAI_API_KEY=sk-proj-AbC123dEf456GhI789jKl012MnO345pQr678", "entities": [{"text": "sk-proj-AbC123dEf456GhI789jKl012MnO345pQr678", "type": "SECRET"}], "ignore": []}
+{"id": 5, "category": "credentials", "text": "Token de acesso: ghp_Z8x7Y6w5V4u3T2s1R0q9P8o7N6m5L4k3J2i1", "entities": [{"text": "ghp_Z8x7Y6w5V4u3T2s1R0q9P8o7N6m5L4k3J2i1", "type": "SECRET"}], "ignore": []}
+{"id": 6, "category": "credentials", "text": "O MAC do notebook é A4:5E:60:C2:11:9B.", "entities": [{"text": "A4:5E:60:C2:11:9B", "type": "MAC_ADDRESS"}], "ignore": []}
+{"id": 7, "category": "credentials", "text": "CVV: 291 / validade 11/27", "entities": [{"text": "291", "type": "SECRET"}], "ignore": []}
+{"id": 8, "category": "codes", "text": "Protocolo de atendimento: 2025.0938.11472", "entities": [{"text": "2025.0938.11472", "type": "INTERNAL_ID"}], "ignore": []}
+{"id": 9, "category": "codes", "text": "Número da apólice: AP-55120934", "entities": [{"text": "AP-55120934", "type": "INTERNAL_ID"}], "ignore": []}
+{"id": 10, "category": "codes", "text": "Matrícula do aluno: 20231045887", "entities": [{"text": "20231045887", "type": "INTERNAL_ID"}], "ignore": []}
+{"id": 11, "category": "codes", "text": "A Dra. Renata Lopes (CRM-SP 145233) assinou o laudo.", "entities": [{"text": "Renata Lopes", "type": "PERSON"}, {"text": "CRM-SP 145233", "type": "PROFESSIONAL_ID"}], "ignore": []}
+{"id": 12, "category": "codes", "text": "Pedido OS-88213 aberto para o chassi 9BD17106G85234719.", "entities": [{"text": "OS-88213", "type": "INTERNAL_ID"}, {"text": "9BD17106G85234719", "type": "VEHICLE_ID"}], "ignore": []}
+{"id": 13, "category": "codes", "text": "Advogado: Marcelo Prado, OAB/RJ 98.765", "entities": [{"text": "Marcelo Prado", "type": "PERSON"}, {"text": "OAB/RJ 98.765", "type": "PROFESSIONAL_ID"}], "ignore": []}
+{"id": 14, "category": "fields", "text": "Estado civil: solteiro; Nacionalidade: brasileira", "entities": [{"text": "solteiro", "type": "PERSONAL_DATA"}, {"text": "brasileira", "type": "PERSONAL_DATA"}], "ignore": []}
+{"id": 15, "category": "fields", "text": "• Nome do responsável: Cláudia Ribeiro", "entities": [{"text": "Cláudia Ribeiro", "type": "PERSON"}], "ignore": []}
+{"id": 16, "category": "fields", "text": "Celular: 11 99876 5544", "entities": [{"text": "11 99876 5544", "type": "PHONE"}], "ignore": []}
+{"id": 17, "category": "fields", "text": "Renda mensal: R$ 4.200,00", "entities": [{"text": "R$ 4.200,00", "type": "MONEY"}], "ignore": []}
+{"id": 18, "category": "sensitive", "text": "Diagnóstico: transtorno bipolar tipo I", "entities": [{"text": "transtorno bipolar tipo I", "type": "SENSITIVE"}], "ignore": []}
+{"id": 19, "category": "sensitive", "text": "Religião: Evangélica", "entities": [{"text": "Evangélica", "type": "SENSITIVE"}], "ignore": []}
+{"id": 20, "category": "sensitive", "text": "Medicamentos: Sertralina 50 mg, Clonazepam 2 mg", "entities": [{"text": "Sertralina 50 mg, Clonazepam 2 mg", "type": "SENSITIVE"}], "ignore": []}
+{"id": 21, "category": "sensitive", "text": "O laudo cita CID F32.2 e acompanhamento psiquiátrico.", "entities": [{"text": "CID F32.2", "type": "SENSITIVE"}], "ignore": []}
+{"id": 22, "category": "location", "text": "Coordenadas da residência: -23.550520, -46.633308", "entities": [{"text": "-23.550520, -46.633308", "type": "COORDINATES"}], "ignore": []}
+{"id": 23, "category": "trap", "text": "A norma ISO-9001 e a vacina COVID-19 foram citadas.", "entities": [], "ignore": []}
+{"id": 24, "category": "trap", "text": "Versão do sistema: 2.4.1", "entities": [], "ignore": ["2.4.1"]}
+{"id": 25, "category": "trap", "text": "Senha forte é aquela com letras, números e símbolos.", "entities": [], "ignore": []}
+{"id": 26, "category": "trap", "text": "O total do pedido foi de R$ 89,90.", "entities": [], "ignore": []}
+{"id": 27, "category": "trap", "text": "Ana: chego em 10 minutos", "entities": [{"text": "Ana", "type": "PERSON"}], "ignore": []}

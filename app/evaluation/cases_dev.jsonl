@@ -1,0 +1,96 @@
+{"id": 1, "category": "informal", "text": "Olá meu nome é Gabriel e moro em fortaleza", "entities": [{"text": "Gabriel", "type": "PERSON"}, {"text": "fortaleza", "type": "LOCATION"}], "ignore": []}
+{"id": 2, "category": "informal", "text": "oi, aqui é a ana clara, moro em teresina-PI e meu zap é 86 99988-7766", "entities": [{"text": "ana clara", "type": "PERSON"}, {"text": "teresina-PI", "type": "LOCATION"}, {"text": "86 99988-7766", "type": "PHONE"}], "ignore": []}
+{"id": 3, "category": "informal", "text": "meu nome é joão pedro e sou de recife", "entities": [{"text": "joão pedro", "type": "PERSON"}, {"text": "recife", "type": "LOCATION"}], "ignore": []}
+{"id": 4, "category": "informal", "text": "me chamo lucas oliveira, tenho 23 anos e moro em belo horizonte", "entities": [{"text": "lucas oliveira", "type": "PERSON"}, {"text": "belo horizonte", "type": "LOCATION"}], "ignore": []}
+{"id": 5, "category": "informal", "text": "ontem falei com a juliana sobre o projeto", "entities": [{"text": "juliana", "type": "PERSON"}], "ignore": []}
+{"id": 6, "category": "informal", "text": "vou pra são paulo semana que vem visitar o pedro", "entities": [{"text": "são paulo", "type": "LOCATION"}, {"text": "pedro", "type": "PERSON"}], "ignore": []}
+{"id": 7, "category": "informal", "text": "a bruna e o rafael vão casar em natal", "entities": [{"text": "bruna", "type": "PERSON"}, {"text": "rafael", "type": "PERSON"}, {"text": "natal", "type": "LOCATION"}], "ignore": []}
+{"id": 8, "category": "informal", "text": "sou o carlos, gerente da loja", "entities": [{"text": "carlos", "type": "PERSON"}], "ignore": []}
+{"id": 9, "category": "informal", "text": "nasci em sobral mas moro em maracanaú há 10 anos", "entities": [{"text": "sobral", "type": "LOCATION"}, {"text": "maracanaú", "type": "LOCATION"}], "ignore": []}
+{"id": 10, "category": "informal", "text": "manda mensagem pro felipe no 11 98765-4321", "entities": [{"text": "felipe", "type": "PERSON"}, {"text": "11 98765-4321", "type": "PHONE"}], "ignore": []}
+{"id": 11, "category": "informal", "text": "eu e a camila moramos no bairro aldeota", "entities": [{"text": "camila", "type": "PERSON"}, {"text": "aldeota", "type": "LOCATION"}], "ignore": []}
+{"id": 12, "category": "informal", "text": "minha mãe, dona francisca, mora em caucaia", "entities": [{"text": "francisca", "type": "PERSON"}, {"text": "caucaia", "type": "LOCATION"}], "ignore": []}
+{"id": 13, "category": "informal", "text": "conversei com o thiago e com a larissa hoje cedo", "entities": [{"text": "thiago", "type": "PERSON"}, {"text": "larissa", "type": "PERSON"}], "ignore": []}
+{"id": 14, "category": "informal", "text": "meu email é gabriel.souza99@gmail.com, qualquer coisa me chama", "entities": [{"text": "gabriel.souza99@gmail.com", "type": "EMAIL"}], "ignore": []}
+{"id": 15, "category": "informal", "text": "o endereço é rua dos pinheiros 455 apto 12, pinheiros, são paulo", "entities": [{"text": "rua dos pinheiros 455 apto 12", "type": "ADDRESS"}, {"text": "pinheiros", "type": "LOCATION"}, {"text": "são paulo", "type": "LOCATION"}], "ignore": []}
+{"id": 16, "category": "informal", "text": "tô em curitiba até sexta, depois volto pra florianópolis", "entities": [{"text": "curitiba", "type": "LOCATION"}, {"text": "florianópolis", "type": "LOCATION"}], "ignore": []}
+{"id": 17, "category": "informal", "text": "fala com o vinícius, ele sabe", "entities": [{"text": "vinícius", "type": "PERSON"}], "ignore": []}
+{"id": 18, "category": "informal", "text": "meu cpf é 52998224725 e o rg 12.345.678-9", "entities": [{"text": "52998224725", "type": "CPF"}, {"text": "12.345.678-9", "type": "RG"}], "ignore": []}
+{"id": 19, "category": "formal", "text": "Eu, Maria Fernanda Souza, brasileira, portadora do CPF 529.982.247-25, residente na Rua das Flores, 123, em Fortaleza/CE, declaro para os devidos fins.", "entities": [{"text": "Maria Fernanda Souza", "type": "PERSON"}, {"text": "529.982.247-25", "type": "CPF"}, {"text": "Rua das Flores, 123", "type": "ADDRESS"}, {"text": "Fortaleza/CE", "type": "LOCATION"}], "ignore": []}
+{"id": 20, "category": "formal", "text": "Prezado Sr. Roberto Almeida, informamos que sua solicitação foi aprovada.", "entities": [{"text": "Roberto Almeida", "type": "PERSON"}], "ignore": []}
+{"id": 21, "category": "formal", "text": "A Dra. Patrícia Gomes atenderá na Clínica Vida Plena, Av. Santos Dumont, 1500, sala 302.", "entities": [{"text": "Patrícia Gomes", "type": "PERSON"}, {"text": "Clínica Vida Plena", "type": "ORGANIZATION"}, {"text": "Av. Santos Dumont, 1500, sala 302", "type": "ADDRESS"}], "ignore": []}
+{"id": 22, "category": "formal", "text": "Contrato firmado entre Construtora Horizonte Ltda, CNPJ 11.222.333/0001-81, e José Carlos de Oliveira.", "entities": [{"text": "Construtora Horizonte Ltda", "type": "ORGANIZATION"}, {"text": "11.222.333/0001-81", "type": "CNPJ"}, {"text": "José Carlos de Oliveira", "type": "PERSON"}], "ignore": []}
+{"id": 23, "category": "formal", "text": "Paciente: Antônio Ferreira Lima, nascido em 14/03/1958, natural de Juazeiro do Norte.", "entities": [{"text": "Antônio Ferreira Lima", "type": "PERSON"}, {"text": "14/03/1958", "type": "DATE"}, {"text": "Juazeiro do Norte", "type": "LOCATION"}], "ignore": []}
+{"id": 24, "category": "formal", "text": "Atenciosamente,\nCarla Mendes\nRecursos Humanos\ncarla.mendes@empresa.com.br\n(85) 3456-7890", "entities": [{"text": "Carla Mendes", "type": "PERSON"}, {"text": "carla.mendes@empresa.com.br", "type": "EMAIL"}, {"text": "(85) 3456-7890", "type": "PHONE"}], "ignore": []}
+{"id": 25, "category": "formal", "text": "O requerente, Francisco das Chagas Silva, reside no município de Quixadá, Ceará.", "entities": [{"text": "Francisco das Chagas Silva", "type": "PERSON"}, {"text": "Quixadá", "type": "LOCATION"}, {"text": "Ceará", "type": "LOCATION"}], "ignore": []}
+{"id": 26, "category": "formal", "text": "Encaminho o currículo de Beatriz Nogueira para a vaga de analista.", "entities": [{"text": "Beatriz Nogueira", "type": "PERSON"}], "ignore": []}
+{"id": 27, "category": "formal", "text": "Reunião com Eduardo Martins e Fernanda Rocha na sede da Petrobras no Rio de Janeiro.", "entities": [{"text": "Eduardo Martins", "type": "PERSON"}, {"text": "Fernanda Rocha", "type": "PERSON"}, {"text": "Rio de Janeiro", "type": "LOCATION"}], "ignore": ["Petrobras"]}
+{"id": 28, "category": "formal", "text": "Testemunha: Luiz Henrique Barbosa, RG 23.456.789-0, CPF 123.456.789-09.", "entities": [{"text": "Luiz Henrique Barbosa", "type": "PERSON"}, {"text": "23.456.789-0", "type": "RG"}, {"text": "123.456.789-09", "type": "CPF"}], "ignore": []}
+{"id": 29, "category": "formal", "text": "O veículo de placa ABC1D23 pertence a Marcos Vinícius Teixeira.", "entities": [{"text": "ABC1D23", "type": "LICENSE_PLATE"}, {"text": "Marcos Vinícius Teixeira", "type": "PERSON"}], "ignore": []}
+{"id": 30, "category": "formal", "text": "Data de nascimento: 3 de maio de 1990. Naturalidade: Campina Grande/PB.", "entities": [{"text": "3 de maio de 1990", "type": "DATE"}, {"text": "Campina Grande/PB", "type": "LOCATION"}], "ignore": []}
+{"id": 31, "category": "formal", "text": "Fica nomeada a servidora Ana Paula Cavalcanti para o cargo de coordenadora.", "entities": [{"text": "Ana Paula Cavalcanti", "type": "PERSON"}], "ignore": []}
+{"id": 32, "category": "formal", "text": "Endereço: Travessa São José, 45, Centro, Juazeiro - BA, CEP 48900-000.", "entities": [{"text": "Travessa São José, 45", "type": "ADDRESS"}, {"text": "Centro", "type": "LOCATION"}, {"text": "Juazeiro - BA", "type": "LOCATION"}, {"text": "48900-000", "type": "CEP"}], "ignore": []}
+{"id": 33, "category": "formal", "text": "O Sr. Paulo Roberto e a Sra. Helena Duarte compareceram à audiência.", "entities": [{"text": "Paulo Roberto", "type": "PERSON"}, {"text": "Helena Duarte", "type": "PERSON"}], "ignore": []}
+{"id": 34, "category": "formal", "text": "Pagamento via cartão 4111 1111 1111 1111 em nome de Ricardo Nunes.", "entities": [{"text": "4111 1111 1111 1111", "type": "CREDIT_CARD"}, {"text": "Ricardo Nunes", "type": "PERSON"}], "ignore": []}
+{"id": 35, "category": "formal", "text": "Acesso registrado do IP 192.168.10.25 pelo usuário Rodrigo Pacheco.", "entities": [{"text": "192.168.10.25", "type": "IP"}, {"text": "Rodrigo Pacheco", "type": "PERSON"}], "ignore": []}
+{"id": 36, "category": "all_caps", "text": "NOME: JOSÉ DA SILVA SANTOS, RESIDENTE EM SÃO PAULO", "entities": [{"text": "JOSÉ DA SILVA SANTOS", "type": "PERSON"}, {"text": "SÃO PAULO", "type": "LOCATION"}], "ignore": []}
+{"id": 37, "category": "all_caps", "text": "CLIENTE: MARIA APARECIDA DOS SANTOS - CPF 529.982.247-25", "entities": [{"text": "MARIA APARECIDA DOS SANTOS", "type": "PERSON"}, {"text": "529.982.247-25", "type": "CPF"}], "ignore": []}
+{"id": 38, "category": "all_caps", "text": "ENTREGAR PARA CARLOS EDUARDO NA AV PAULISTA 1000", "entities": [{"text": "CARLOS EDUARDO", "type": "PERSON"}, {"text": "AV PAULISTA 1000", "type": "ADDRESS"}], "ignore": []}
+{"id": 39, "category": "ambiguous", "text": "Mariana Souza mora em Mariana, MG.", "entities": [{"text": "Mariana Souza", "type": "PERSON"}, {"text": "Mariana, MG", "type": "LOCATION"}], "ignore": []}
+{"id": 40, "category": "ambiguous", "text": "Vitória Ramos viajou para Vitória ontem.", "entities": [{"text": "Vitória Ramos", "type": "PERSON"}, {"text": "Vitória", "type": "LOCATION"}], "ignore": []}
+{"id": 41, "category": "ambiguous", "text": "A Rosa Maria chegou cedo.", "entities": [{"text": "Rosa Maria", "type": "PERSON"}], "ignore": []}
+{"id": 42, "category": "ambiguous", "text": "Conversei com a Glória sobre o contrato.", "entities": [{"text": "Glória", "type": "PERSON"}], "ignore": []}
+{"id": 43, "category": "ambiguous", "text": "Natal é a capital do Rio Grande do Norte.", "entities": [{"text": "Natal", "type": "LOCATION"}, {"text": "Rio Grande do Norte", "type": "LOCATION"}], "ignore": []}
+{"id": 44, "category": "ambiguous", "text": "O Paulo foi para Paulo Afonso.", "entities": [{"text": "Paulo", "type": "PERSON"}, {"text": "Paulo Afonso", "type": "LOCATION"}], "ignore": []}
+{"id": 45, "category": "ambiguous", "text": "Socorro Lima é a nova diretora.", "entities": [{"text": "Socorro Lima", "type": "PERSON"}], "ignore": []}
+{"id": 46, "category": "ambiguous", "text": "Fui a Esperança visitar a família.", "entities": [{"text": "Esperança", "type": "LOCATION"}], "ignore": []}
+{"id": 47, "category": "ambiguous", "text": "Conceição, venha cá!", "entities": [{"text": "Conceição", "type": "PERSON"}], "ignore": []}
+{"id": 48, "category": "ambiguous", "text": "Moro em Serra, no Espírito Santo.", "entities": [{"text": "Serra", "type": "LOCATION"}, {"text": "Espírito Santo", "type": "LOCATION"}], "ignore": []}
+{"id": 49, "category": "ambiguous", "text": "Isabel nasceu em Santa Isabel.", "entities": [{"text": "Isabel", "type": "PERSON"}, {"text": "Santa Isabel", "type": "LOCATION"}], "ignore": []}
+{"id": 50, "category": "trap", "text": "Feliz natal! Comprei uma camisa rosa e visitei a fortaleza medieval.", "entities": [], "ignore": []}
+{"id": 51, "category": "trap", "text": "A esperança é a última que morre.", "entities": [], "ignore": []}
+{"id": 52, "category": "trap", "text": "O paciente apresentou melhora e recebeu alta.", "entities": [], "ignore": []}
+{"id": 53, "category": "trap", "text": "A serra estava coberta de neblina pela manhã.", "entities": [], "ignore": []}
+{"id": 54, "category": "trap", "text": "Hoje o sol está forte e o mar está calmo.", "entities": [], "ignore": []}
+{"id": 55, "category": "trap", "text": "Precisamos de um bom planejamento para o próximo trimestre.", "entities": [], "ignore": []}
+{"id": 56, "category": "trap", "text": "A vitória do time foi comemorada por todos.", "entities": [], "ignore": []}
+{"id": 57, "category": "trap", "text": "O cristal da taça trincou.", "entities": [], "ignore": []}
+{"id": 58, "category": "trap", "text": "Pedra que rola não cria limo.", "entities": [], "ignore": []}
+{"id": 59, "category": "trap", "text": "Ministério da Saúde divulga novo boletim.", "entities": [], "ignore": ["Ministério da Saúde"]}
+{"id": 60, "category": "trap", "text": "O Brasil exporta café para a Europa.", "entities": [], "ignore": ["Brasil", "Europa"]}
+{"id": 61, "category": "trap", "text": "Clique em Salvar e depois em Enviar para concluir.", "entities": [], "ignore": []}
+{"id": 62, "category": "trap", "text": "A reunião será na sala 3 às 14h.", "entities": [], "ignore": []}
+{"id": 63, "category": "trap", "text": "Bom dia! Tudo bem com vocês?", "entities": [], "ignore": []}
+{"id": 64, "category": "trap", "text": "A rua estava alagada depois da chuva.", "entities": [], "ignore": []}
+{"id": 65, "category": "trap", "text": "Graças a Deus deu tudo certo.", "entities": [], "ignore": []}
+{"id": 66, "category": "trap", "text": "Os valores serão pagos em 3 parcelas de 250 reais.", "entities": [], "ignore": []}
+{"id": 67, "category": "trap", "text": "O relatório final ficou excelente.", "entities": [], "ignore": []}
+{"id": 68, "category": "trap", "text": "Coloquei a planta perto da luz da janela.", "entities": [], "ignore": []}
+{"id": 69, "category": "trap", "text": "A mesa de centro é de madeira maciça.", "entities": [], "ignore": []}
+{"id": 70, "category": "mixed", "text": "Pedro Henrique ligou. Depois, o Pedro mandou um e-mail para pedro.h@outlook.com.", "entities": [{"text": "Pedro Henrique", "type": "PERSON"}, {"text": "Pedro", "type": "PERSON"}, {"text": "pedro.h@outlook.com", "type": "EMAIL"}], "ignore": []}
+{"id": 71, "category": "mixed", "text": "Larissa Costa (larissa.costa@uol.com.br, 21 99876-5432) mora em Niterói.", "entities": [{"text": "Larissa Costa", "type": "PERSON"}, {"text": "larissa.costa@uol.com.br", "type": "EMAIL"}, {"text": "21 99876-5432", "type": "PHONE"}, {"text": "Niterói", "type": "LOCATION"}], "ignore": []}
+{"id": 72, "category": "mixed", "text": "Prezados, segue em anexo o laudo do paciente Raimundo Nonato, internado no Hospital São Lucas.", "entities": [{"text": "Raimundo Nonato", "type": "PERSON"}, {"text": "Hospital São Lucas", "type": "ORGANIZATION"}], "ignore": []}
+{"id": 73, "category": "mixed", "text": "O aluno Kauã Ribeiro, filho de Sandra Ribeiro, estuda no Colégio Militar de Fortaleza.", "entities": [{"text": "Kauã Ribeiro", "type": "PERSON"}, {"text": "Sandra Ribeiro", "type": "PERSON"}, {"text": "Colégio Militar de Fortaleza", "type": "ORGANIZATION"}], "ignore": []}
+{"id": 74, "category": "mixed", "text": "Transferência de R$ 500,00 para Thaís Moreira, chave pix 98765432100.", "entities": [{"text": "Thaís Moreira", "type": "PERSON"}], "ignore": ["98765432100"]}
+{"id": 75, "category": "mixed", "text": "Quem atendeu foi a Jéssica, do suporte. Ela pediu meu telefone: (31) 98888-7777.", "entities": [{"text": "Jéssica", "type": "PERSON"}, {"text": "(31) 98888-7777", "type": "PHONE"}], "ignore": []}
+{"id": 76, "category": "mixed", "text": "Os vizinhos Antônio e Raimunda reclamaram do barulho.", "entities": [{"text": "Antônio", "type": "PERSON"}, {"text": "Raimunda", "type": "PERSON"}], "ignore": []}
+{"id": 77, "category": "mixed", "text": "Acompanhe em https://meusite.com.br/perfil/joaosilva", "entities": [{"text": "https://meusite.com.br/perfil/joaosilva", "type": "URL"}], "ignore": []}
+{"id": 78, "category": "mixed", "text": "Estive em Manaus, Belém e Macapá em março.", "entities": [{"text": "Manaus", "type": "LOCATION"}, {"text": "Belém", "type": "LOCATION"}, {"text": "Macapá", "type": "LOCATION"}], "ignore": []}
+{"id": 79, "category": "mixed", "text": "A Ana e o Bruno trabalham na Padaria Pão Quente Ltda, em Caruaru.", "entities": [{"text": "Ana", "type": "PERSON"}, {"text": "Bruno", "type": "PERSON"}, {"text": "Padaria Pão Quente Ltda", "type": "ORGANIZATION"}, {"text": "Caruaru", "type": "LOCATION"}], "ignore": []}
+{"id": 80, "category": "mixed", "text": "Entrevistado: Francisco Wellington; local: Crato-CE; data: 12/08/2023.", "entities": [{"text": "Francisco Wellington", "type": "PERSON"}, {"text": "Crato-CE", "type": "LOCATION"}, {"text": "12/08/2023", "type": "DATE"}], "ignore": []}
+{"id": 81, "category": "mixed", "text": "Ela disse: 'meu nome é Kelly e eu moro em Sobral'.", "entities": [{"text": "Kelly", "type": "PERSON"}, {"text": "Sobral", "type": "LOCATION"}], "ignore": []}
+{"id": 82, "category": "mixed", "text": "Prontuário 4471: paciente Edson Arantes, 54 anos, morador do bairro Messejana.", "entities": [{"text": "4471", "type": "INTERNAL_ID"}, {"text": "Edson Arantes", "type": "PERSON"}, {"text": "Messejana", "type": "LOCATION"}], "ignore": []}
+{"id": 83, "category": "mixed", "text": "Em Fortaleza, a Iracema Bezerra abriu uma loja.", "entities": [{"text": "Fortaleza", "type": "LOCATION"}, {"text": "Iracema Bezerra", "type": "PERSON"}], "ignore": []}
+{"id": 84, "category": "mixed", "text": "Wesley e Kauane chegaram de Juazeiro.", "entities": [{"text": "Wesley", "type": "PERSON"}, {"text": "Kauane", "type": "PERSON"}, {"text": "Juazeiro", "type": "LOCATION"}], "ignore": []}
+{"id": 85, "category": "documents", "text": "CNH nº 10000000091, categoria B, de Paulo Sérgio Lima.", "entities": [{"text": "10000000091", "type": "CNH"}, {"text": "Paulo Sérgio Lima", "type": "PERSON"}], "ignore": []}
+{"id": 86, "category": "documents", "text": "PIS/PASEP: 220.09643.16-9", "entities": [{"text": "220.09643.16-9", "type": "PIS"}], "ignore": []}
+{"id": 87, "category": "documents", "text": "Processo nº 7647994-86.2026.8.10.0324, autor: Jair Bezerra.", "entities": [{"text": "7647994-86.2026.8.10.0324", "type": "LEGAL_PROCESS"}, {"text": "Jair Bezerra", "type": "PERSON"}], "ignore": []}
+{"id": 88, "category": "documents", "text": "Título de eleitor 265084372879, zona 12.", "entities": [{"text": "265084372879", "type": "VOTER_ID"}], "ignore": []}
+{"id": 89, "category": "documents", "text": "Cartão do SUS 764805581808744", "entities": [{"text": "764805581808744", "type": "CNS"}], "ignore": []}
+{"id": 90, "category": "documents", "text": "Depositar na agência 1234-5, conta corrente 12345-6.", "entities": [{"text": "1234-5", "type": "BANK_ACCOUNT"}, {"text": "12345-6", "type": "BANK_ACCOUNT"}], "ignore": []}
+{"id": 91, "category": "documents", "text": "Chave pix: 123e4567-e89b-12d3-a456-426614174000", "entities": [{"text": "123e4567-e89b-12d3-a456-426614174000", "type": "PIX_KEY"}], "ignore": []}
+{"id": 92, "category": "documents", "text": "Passaporte AB123456 emitido em Brasília.", "entities": [{"text": "AB123456", "type": "PASSPORT"}, {"text": "Brasília", "type": "LOCATION"}], "ignore": []}
+{"id": 93, "category": "documents", "text": "CPF 111.222.333-44 (digitado errado) do cliente.", "entities": [{"text": "111.222.333-44", "type": "CPF"}], "ignore": []}
+{"id": 94, "category": "documents", "text": "O pedido 12345678901 foi enviado em 2024 por R$ 1.500,00.", "entities": [{"text": "12345678901", "type": "INTERNAL_ID"}], "ignore": []}
+{"id": 95, "category": "documents", "text": "Ligue no 0800 123 4567 para o SAC.", "entities": [], "ignore": ["0800 123 4567"]}
+{"id": 96, "category": "documents", "text": "CEP 01310-100, São Paulo - SP", "entities": [{"text": "01310-100", "type": "CEP"}, {"text": "São Paulo - SP", "type": "LOCATION"}], "ignore": []}

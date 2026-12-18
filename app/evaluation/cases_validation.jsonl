@@ -1,0 +1,40 @@
+{"id": 1, "category": "informal", "text": "e aí, sou a priscila, tô morando em campina grande agora", "entities": [{"text": "priscila", "type": "PERSON"}, {"text": "campina grande", "type": "LOCATION"}], "ignore": []}
+{"id": 2, "category": "informal", "text": "o leonardo disse que chega de maceió amanhã", "entities": [{"text": "leonardo", "type": "PERSON"}, {"text": "maceió", "type": "LOCATION"}], "ignore": []}
+{"id": 3, "category": "informal", "text": "minha vó mora em garanhuns e meu tio em petrolina", "entities": [{"text": "garanhuns", "type": "LOCATION"}, {"text": "petrolina", "type": "LOCATION"}], "ignore": []}
+{"id": 4, "category": "informal", "text": "fala aí matheus! passa teu número? o meu é 81 99123-4567", "entities": [{"text": "matheus", "type": "PERSON"}, {"text": "81 99123-4567", "type": "PHONE"}], "ignore": []}
+{"id": 5, "category": "informal", "text": "a professora daniela mandou o trabalho por email: daniela.prof@escola.edu.br", "entities": [{"text": "daniela", "type": "PERSON"}, {"text": "daniela.prof@escola.edu.br", "type": "EMAIL"}], "ignore": []}
+{"id": 6, "category": "informal", "text": "eu sou do ceará, mais precisamente de iguatu", "entities": [{"text": "ceará", "type": "LOCATION"}, {"text": "iguatu", "type": "LOCATION"}], "ignore": []}
+{"id": 7, "category": "informal", "text": "chama o gustavo henrique pra reunião", "entities": [{"text": "gustavo henrique", "type": "PERSON"}], "ignore": []}
+{"id": 8, "category": "informal", "text": "moro na rua padre cícero 88, bairro santa luzia", "entities": [{"text": "rua padre cícero 88", "type": "ADDRESS"}, {"text": "santa luzia", "type": "LOCATION"}], "ignore": []}
+{"id": 9, "category": "informal", "text": "minha irmã letícia passou em medicina em goiânia", "entities": [{"text": "letícia", "type": "PERSON"}, {"text": "goiânia", "type": "LOCATION"}], "ignore": []}
+{"id": 10, "category": "informal", "text": "o cpf dela é 111.444.777-35", "entities": [{"text": "111.444.777-35", "type": "CPF"}], "ignore": []}
+{"id": 11, "category": "formal", "text": "Declaro que Renata Albuquerque Lins, residente em Olinda/PE, compareceu ao exame.", "entities": [{"text": "Renata Albuquerque Lins", "type": "PERSON"}, {"text": "Olinda/PE", "type": "LOCATION"}], "ignore": []}
+{"id": 12, "category": "formal", "text": "O Sr. Geraldo Magela solicitou revisão do benefício.", "entities": [{"text": "Geraldo Magela", "type": "PERSON"}], "ignore": []}
+{"id": 13, "category": "formal", "text": "Fornecedor: Distribuidora Nordeste Alimentos Ltda, sediada em Mossoró.", "entities": [{"text": "Distribuidora Nordeste Alimentos Ltda", "type": "ORGANIZATION"}, {"text": "Mossoró", "type": "LOCATION"}], "ignore": []}
+{"id": 14, "category": "formal", "text": "Assinado: Cláudio Roberto Farias", "entities": [{"text": "Cláudio Roberto Farias", "type": "PERSON"}], "ignore": []}
+{"id": 15, "category": "formal", "text": "A audiência de Otávio Bastos foi remarcada para 22/09/2025.", "entities": [{"text": "Otávio Bastos", "type": "PERSON"}, {"text": "22/09/2025", "type": "DATE"}], "ignore": []}
+{"id": 16, "category": "formal", "text": "Rua Barão de Studart, 2360, Aldeota, Fortaleza - CE, 60120-002", "entities": [{"text": "Rua Barão de Studart, 2360", "type": "ADDRESS"}, {"text": "Aldeota", "type": "LOCATION"}, {"text": "Fortaleza - CE", "type": "LOCATION"}, {"text": "60120-002", "type": "CEP"}], "ignore": []}
+{"id": 17, "category": "formal", "text": "Encaminhamos a documentação de Simone Tavares e Jorge Luiz Pinheiro.", "entities": [{"text": "Simone Tavares", "type": "PERSON"}, {"text": "Jorge Luiz Pinheiro", "type": "PERSON"}], "ignore": []}
+{"id": 18, "category": "formal", "text": "Telefone para contato: +55 (11) 3333-4444.", "entities": [{"text": "+55 (11) 3333-4444", "type": "PHONE"}], "ignore": []}
+{"id": 19, "category": "all_caps", "text": "REQUERENTE: ANTONIA MARIA DE JESUS, BRASILEIRA, VIÚVA", "entities": [{"text": "ANTONIA MARIA DE JESUS", "type": "PERSON"}], "ignore": []}
+{"id": 20, "category": "all_caps", "text": "LOCAL DE NASCIMENTO: CAMPOS DOS GOYTACAZES", "entities": [{"text": "CAMPOS DOS GOYTACAZES", "type": "LOCATION"}], "ignore": []}
+{"id": 21, "category": "ambiguous", "text": "A Aurora Mendes vai coordenar o projeto.", "entities": [{"text": "Aurora Mendes", "type": "PERSON"}], "ignore": []}
+{"id": 22, "category": "ambiguous", "text": "Vamos passar o carnaval em Bonito.", "entities": [{"text": "Bonito", "type": "LOCATION"}], "ignore": []}
+{"id": 23, "category": "ambiguous", "text": "Clara Nunes era uma grande cantora.", "entities": [{"text": "Clara Nunes", "type": "PERSON"}], "ignore": []}
+{"id": 24, "category": "ambiguous", "text": "A Margarida trouxe flores para a mesa.", "entities": [{"text": "Margarida", "type": "PERSON"}], "ignore": []}
+{"id": 25, "category": "ambiguous", "text": "Fomos de carro até Palmas.", "entities": [{"text": "Palmas", "type": "LOCATION"}], "ignore": []}
+{"id": 26, "category": "trap", "text": "A aurora boreal é um espetáculo da natureza.", "entities": [], "ignore": []}
+{"id": 27, "category": "trap", "text": "Que dia bonito para caminhar!", "entities": [], "ignore": []}
+{"id": 28, "category": "trap", "text": "As palmas ecoaram no teatro.", "entities": [], "ignore": []}
+{"id": 29, "category": "trap", "text": "O documento foi enviado para análise jurídica.", "entities": [], "ignore": []}
+{"id": 30, "category": "trap", "text": "Coloque a margarida no vaso com água.", "entities": [], "ignore": []}
+{"id": 31, "category": "trap", "text": "Na próxima semana teremos treinamento obrigatório.", "entities": [], "ignore": []}
+{"id": 32, "category": "trap", "text": "Estamos em busca de novos talentos para a equipe.", "entities": [], "ignore": []}
+{"id": 33, "category": "trap", "text": "O jardim tem rosas, margaridas e violetas.", "entities": [], "ignore": []}
+{"id": 34, "category": "trap", "text": "A tabela mostra os custos de janeiro a março.", "entities": [], "ignore": []}
+{"id": 35, "category": "mixed", "text": "Gabriela Duarte (gabi.duarte@gmail.com) e Rafael Lima vão para Recife.", "entities": [{"text": "Gabriela Duarte", "type": "PERSON"}, {"text": "gabi.duarte@gmail.com", "type": "EMAIL"}, {"text": "Rafael Lima", "type": "PERSON"}, {"text": "Recife", "type": "LOCATION"}], "ignore": []}
+{"id": 36, "category": "mixed", "text": "Depois da consulta, o Dr. Henrique Sales encaminhou a paciente Lúcia ao Hospital Albert Einstein.", "entities": [{"text": "Henrique Sales", "type": "PERSON"}, {"text": "Lúcia", "type": "PERSON"}, {"text": "Hospital Albert Einstein", "type": "ORGANIZATION"}], "ignore": []}
+{"id": 37, "category": "mixed", "text": "Sou estudante, me chamo Caio e moro em Parnaíba, no Piauí.", "entities": [{"text": "Caio", "type": "PERSON"}, {"text": "Parnaíba", "type": "LOCATION"}, {"text": "Piauí", "type": "LOCATION"}], "ignore": []}
+{"id": 38, "category": "mixed", "text": "A encomenda para Tânia Moura vai para Av. Beira Mar, 3000, apto 1201.", "entities": [{"text": "Tânia Moura", "type": "PERSON"}, {"text": "Av. Beira Mar, 3000, apto 1201", "type": "ADDRESS"}], "ignore": []}
+{"id": 39, "category": "mixed", "text": "Ligue para a Sônia no (88) 99777-1234 ou passe em Iguatu.", "entities": [{"text": "Sônia", "type": "PERSON"}, {"text": "(88) 99777-1234", "type": "PHONE"}, {"text": "Iguatu", "type": "LOCATION"}], "ignore": []}
+{"id": 40, "category": "mixed", "text": "Agradeço a Deus, à minha família e ao meu orientador, Prof. Marcelo Queiroz.", "entities": [{"text": "Marcelo Queiroz", "type": "PERSON"}], "ignore": []}

@@ -1,0 +1,242 @@
+[
+  {
+    "file": "/home/claude/v5/app/evaluation/fixtures/cadastro-lmodern.pdf",
+    "mode": "total",
+    "hidden": "101/101",
+    "not_checkable_unreadable_in_original": [],
+    "leaked": [],
+    "over_redacted_labels": [],
+    "known_limits_still_visible": [
+      "diabetes mellitus",
+      "espectro autista"
+    ],
+    "report": {
+      "pages": 7,
+      "text_pages": 7,
+      "ocr_pages": 0,
+      "unprocessed_pages": [],
+      "entities": 140,
+      "extractor": {
+        "docling-parse": 7,
+        "pymupdf": 0
+      },
+      "counts": {
+        "PESSOA": 20,
+        "DATA": 6,
+        "CPF": 11,
+        "RG": 1,
+        "PASSAPORTE": 1,
+        "CNH": 1,
+        "TÍTULO_ELEITOR": 1,
+        "PIS": 2,
+        "DADO_PESSOAL": 1,
+        "EMAIL": 8,
+        "TELEFONE": 8,
+        "ENDEREÇO": 2,
+        "LOCAL": 7,
+        "CEP": 1,
+        "CONTA_BANCÁRIA": 5,
+        "CHAVE_PIX": 1,
+        "VALOR": 6,
+        "CARTÃO": 2,
+        "CREDENCIAL": 11,
+        "CÓDIGO": 10,
+        "CNS": 1,
+        "DADO_SENSÍVEL": 17,
+        "REGISTRO_PROFISSIONAL": 2,
+        "USUÁRIO": 1,
+        "IP": 1,
+        "MAC": 1,
+        "ORGANIZAÇÃO": 2,
+        "CNPJ": 1,
+        "PROCESSO": 1,
+        "COORDENADA": 2,
+        "PLACA": 1,
+        "RENAVAM": 1,
+        "CHASSI": 1
+      },
+      "seconds": 1.52
+    }
+  },
+  {
+    "file": "/home/claude/v5/app/evaluation/fixtures/cadastro-lmodern.pdf",
+    "mode": "pseudo",
+    "hidden": "101/101",
+    "not_checkable_unreadable_in_original": [],
+    "leaked": [],
+    "over_redacted_labels": [],
+    "known_limits_still_visible": [
+      "diabetes mellitus",
+      "espectro autista"
+    ],
+    "report": {
+      "pages": 7,
+      "text_pages": 7,
+      "ocr_pages": 0,
+      "unprocessed_pages": [],
+      "entities": 140,
+      "extractor": {
+        "docling-parse": 7,
+        "pymupdf": 0
+      },
+      "counts": {
+        "PESSOA": 20,
+        "DATA": 6,
+        "CPF": 11,
+        "RG": 1,
+        "PASSAPORTE": 1,
+        "CNH": 1,
+        "TÍTULO_ELEITOR": 1,
+        "PIS": 2,
+        "DADO_PESSOAL": 1,
+        "EMAIL": 8,
+        "TELEFONE": 8,
+        "ENDEREÇO": 2,
+        "LOCAL": 7,
+        "CEP": 1,
+        "CONTA_BANCÁRIA": 5,
+        "CHAVE_PIX": 1,
+        "VALOR": 6,
+        "CARTÃO": 2,
+        "CREDENCIAL": 11,
+        "CÓDIGO": 10,
+        "CNS": 1,
+        "DADO_SENSÍVEL": 17,
+        "REGISTRO_PROFISSIONAL": 2,
+        "USUÁRIO": 1,
+        "IP": 1,
+        "MAC": 1,
+        "ORGANIZAÇÃO": 2,
+        "CNPJ": 1,
+        "PROCESSO": 1,
+        "COORDENADA": 2,
+        "PLACA": 1,
+        "RENAVAM": 1,
+        "CHASSI": 1
+      },
+      "seconds": 0.77
+    }
+  },
+  {
+    "file": "/home/claude/v5/app/evaluation/fixtures/cadastro-fonte-type1.pdf",
+    "mode": "total",
+    "hidden": "100/100",
+    "not_checkable_unreadable_in_original": [
+      "Deficiência auditiva"
+    ],
+    "leaked": [],
+    "over_redacted_labels": [],
+    "known_limits_still_visible": [
+      "diabetes mellitus",
+      "espectro autista"
+    ],
+    "report": {
+      "pages": 7,
+      "text_pages": 7,
+      "ocr_pages": 0,
+      "unprocessed_pages": [],
+      "entities": 134,
+      "extractor": {
+        "docling-parse": 0,
+        "pymupdf": 7
+      },
+      "counts": {
+        "PESSOA": 20,
+        "DATA": 6,
+        "CPF": 11,
+        "RG": 1,
+        "PASSAPORTE": 1,
+        "CNH": 1,
+        "TÍTULO_ELEITOR": 1,
+        "PIS": 2,
+        "DADO_PESSOAL": 1,
+        "EMAIL": 8,
+        "TELEFONE": 8,
+        "ENDEREÇO": 2,
+        "LOCAL": 7,
+        "CEP": 1,
+        "CONTA_BANCÁRIA": 5,
+        "CHAVE_PIX": 1,
+        "VALOR": 6,
+        "CARTÃO": 2,
+        "CREDENCIAL": 7,
+        "CÓDIGO": 10,
+        "CNS": 1,
+        "DADO_SENSÍVEL": 16,
+        "REGISTRO_PROFISSIONAL": 2,
+        "ORGANIZAÇÃO": 4,
+        "USUÁRIO": 1,
+        "IP": 1,
+        "MAC": 1,
+        "CNPJ": 1,
+        "PROCESSO": 1,
+        "COORDENADA": 2,
+        "PLACA": 1,
+        "RENAVAM": 1,
+        "CHASSI": 1
+      },
+      "seconds": 0.88
+    }
+  },
+  {
+    "file": "/home/claude/v5/app/evaluation/fixtures/cadastro-fonte-type1.pdf",
+    "mode": "pseudo",
+    "hidden": "100/100",
+    "not_checkable_unreadable_in_original": [
+      "Deficiência auditiva"
+    ],
+    "leaked": [],
+    "over_redacted_labels": [],
+    "known_limits_still_visible": [
+      "diabetes mellitus",
+      "espectro autista"
+    ],
+    "report": {
+      "pages": 7,
+      "text_pages": 7,
+      "ocr_pages": 0,
+      "unprocessed_pages": [],
+      "entities": 134,
+      "extractor": {
+        "docling-parse": 0,
+        "pymupdf": 7
+      },
+      "counts": {
+        "PESSOA": 20,
+        "DATA": 6,
+        "CPF": 11,
+        "RG": 1,
+        "PASSAPORTE": 1,
+        "CNH": 1,
+        "TÍTULO_ELEITOR": 1,
+        "PIS": 2,
+        "DADO_PESSOAL": 1,
+        "EMAIL": 8,
+        "TELEFONE": 8,
+        "ENDEREÇO": 2,
+        "LOCAL": 7,
+        "CEP": 1,
+        "CONTA_BANCÁRIA": 5,
+        "CHAVE_PIX": 1,
+        "VALOR": 6,
+        "CARTÃO": 2,
+        "CREDENCIAL": 7,
+        "CÓDIGO": 10,
+        "CNS": 1,
+        "DADO_SENSÍVEL": 16,
+        "REGISTRO_PROFISSIONAL": 2,
+        "ORGANIZAÇÃO": 4,
+        "USUÁRIO": 1,
+        "IP": 1,
+        "MAC": 1,
+        "CNPJ": 1,
+        "PROCESSO": 1,
+        "COORDENADA": 2,
+        "PLACA": 1,
+        "RENAVAM": 1,
+        "CHASSI": 1
+      },
+      "seconds": 1.07
+    }
+  }
+]

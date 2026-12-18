@@ -1,0 +1,111 @@
+﻿ANONIMIZADOR  (versão 5)
+Remove dados pessoais de textos e PDFs. Tudo acontece no seu computador, sem internet.
+
+
+COMO INSTALAR (só uma vez)
+
+Windows: dê dois cliques em "Instalar no Windows.bat".
+         Se aparecer "O Windows protegeu o computador", clique em "Mais informações"
+         e depois em "Executar assim mesmo".
+Mac:     clique com o botão direito em "Instalar no Mac.command" e escolha "Abrir".
+Linux:   rode ./"Instalar no Linux.sh"
+
+Leva de 3 a 10 minutos e precisa de internet só nesse momento (componentes e modelo de
+português, cerca de 550 MB). Se você já tinha uma versão anterior, ela é substituída.
+
+
+COMO USAR
+
+Clique no ícone "Anonimizador" na Área de Trabalho.
+  1. Escolha o tipo, no topo: anonimização total ([PESSOA]) ou pseudoanonimização (PESSOA_1).
+  2. Texto: cole na caixa da esquerda. O resultado aparece à direita.
+  3. PDF: clique em "Anonimizar PDF" (ou arraste o PDF para a janela). Ao terminar, clique em
+     "Baixar PDF anonimizado". O layout é mantido; os dados são apagados do arquivo, não só
+     cobertos. Metadados, anexos e links também são removidos.
+
+
+CONFIGURAÇÕES (ícone de engrenagem, no canto superior direito)
+
+  O que esconder: credenciais e senhas, códigos internos, dados sensíveis (saúde, religião,
+  etnia…), valores financeiros, coordenadas e outros dados pessoais. Tudo vem ligado.
+  Nomes, endereços, documentos e contatos são sempre escondidos.
+
+  IA local (Ollama): um modelo de linguagem pequeno, no seu computador, revisa o texto e
+  encontra o que as regras não pegam (por exemplo, doenças citadas no meio de uma frase).
+    1. Instale o Ollama: https://ollama.com
+    2. No terminal: ollama pull qwen2.5:3b     (ou outro modelo pequeno, como llama3.2:3b)
+    3. Nas configurações: marque "Usar a IA local", clique em "Procurar modelos",
+       escolha o modelo, clique em "Testar" e depois em "Salvar".
+  O resultado das regras aparece na hora; a revisão da IA chega alguns segundos depois
+  ("Revisado pela IA local", no rodapé). Em PDFs, deixa cada página mais lenta.
+  Só aceita trechos que existem no texto: a IA não consegue inventar dados.
+
+
+PDF ESCANEADO (OPCIONAL)
+
+PDFs que são só imagem (fotos ou documentos escaneados) precisam de OCR. Sem ele, o programa
+avisa quais páginas não foram anonimizadas. Para instalar o OCR (Docling), abra um terminal
+na pasta do programa e rode:
+  Linux:   cd ~/.local/share/anonimizador && .venv/bin/python install_extras.py ocr
+  Mac:     cd ~/Library/Application\ Support/Anonimizador && .venv/bin/python install_extras.py ocr
+  Windows: cd %LOCALAPPDATA%\Anonimizador && .venv\Scripts\python install_extras.py ocr
+Baixa cerca de 1 GB uma vez. O OCR roda só nas páginas escaneadas; as outras não usam.
+
+
+TESTES E AVALIAÇÃO
+
+Na pasta do programa (veja os caminhos acima):
+  testes rápidos:      .venv/bin/python evaluation/tests.py
+  avaliação completa:  .venv/bin/python evaluation/evaluate.py
+  conjunto de validação: acrescente  --cases evaluation/cases_validation.jsonl
+  validação de credenciais e códigos: --cases evaluation/cases_validation_v5.jsonl
+  teste de vazamento em PDF: .venv/bin/python evaluation/pdf_leak_test.py
+     (ou com o seu arquivo: evaluation/pdf_leak_test.py SEU.pdf ESPERADO.json — veja o
+      exemplo em evaluation/fixtures/cadastro.expected.json)
+  incluir modelos opcionais: acrescente  --transformers  e/ou  --gliner
+(No Windows, troque .venv/bin/python por .venv\Scripts\python e / por \.)
+
+O resultado vai para evaluation/results/, em JSON: cada detector sozinho, todas as
+combinações, tempo por detector e, caso a caso, o que vazou, o que saiu com o tipo errado e
+o que foi escondido sem ser dado pessoal. Os resultados que obtive estão em
+evaluation/results/reference-*.json.
+
+Para testar com seus textos, copie evaluation/cases_dev.jsonl e troque as frases. Uma linha
+por caso, por exemplo:
+  {"text": "meu nome é Ana e moro em Crato", "entities": [{"text": "Ana", "type": "PERSON"}, {"text": "Crato", "type": "LOCATION"}]}
+Tipos: PERSON, LOCATION, ADDRESS, ORGANIZATION, CPF, CNPJ, RG, CEP, CNH, PIS, CNS, VOTER_ID,
+RENAVAM, LEGAL_PROCESS, LICENSE_PLATE, PASSPORT, BANK_ACCOUNT, PIX_KEY, PHONE, EMAIL,
+CREDIT_CARD, IBAN, IP, URL, DATE, SECRET, USERNAME, MAC_ADDRESS, INTERNAL_ID,
+PROFESSIONAL_ID, VEHICLE_ID, COORDINATES, SENSITIVE, MONEY, PERSONAL_DATA.
+
+
+MODELOS OPCIONAIS (OFFLINE DEPOIS DE BAIXAR)
+
+  .venv/bin/python install_extras.py transformers   BERT treinado em português
+  .venv/bin/python install_extras.py gliner         GLiNER para dados pessoais
+Depois, rode a avaliação com --transformers / --gliner. Se ajudarem nos seus textos, ligue
+no programa com --enable no mesmo comando, ou em config.json ("use_transformers": true).
+
+
+CONFIGURAÇÃO AVANÇADA (config.json)
+
+  sources              detectores usados pelo programa
+  pdf.fast_mode        true = PDFs sem o spaCy: cerca de 2x mais rápido, um pouco menos preciso
+  pdf.ocr_threads      núcleos de CPU usados pelo OCR (padrão 2)
+
+
+COMO DESINSTALAR
+
+Windows: Menu Iniciar > Anonimizador > "Desinstalar o Anonimizador".
+Mac:     dê dois cliques em "Desinstalar no Mac.command".
+Linux:   rode ./"Desinstalar no Linux.sh"
+Apaga o programa, o ambiente Python dele, os modelos e os atalhos. O Python do computador
+(e o conda) não são alterados.
+
+
+LICENÇAS
+
+Presidio (MIT), spaCy (MIT), brutils (MIT), detect-secrets (Apache-2.0), docling-parse e
+Docling (MIT), pywebview (BSD). Ollama (MIT) é instalado à parte, se você quiser.
+PyMuPDF, usado para apagar o texto do PDF, é AGPL: livre para uso pessoal e interno. Para
+distribuir o programa como produto fechado, é preciso a licença comercial da Artifex.

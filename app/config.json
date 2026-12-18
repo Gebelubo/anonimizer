@@ -1,0 +1,28 @@
+{
+  "sources": ["patterns", "fields", "secrets", "context", "gazetteer", "spacy", "spacy_truecase"],
+  "hide": {
+    "credentials": true,
+    "codes": true,
+    "sensitive": true,
+    "financial": true,
+    "location": true,
+    "other": true
+  },
+  "slm": {
+    "enabled": false,
+    "url": "http://localhost:11434",
+    "model": "",
+    "timeout": 120,
+    "num_ctx": 4096
+  },
+  "use_transformers": false,
+  "transformers_model": "monilouise/ner_news_portuguese",
+  "use_gliner": false,
+  "gliner_model": "urchade/gliner_multi_pii-v1",
+  "pdf": {
+    "use_docling_ocr": true,
+    "ocr_threads": 2,
+    "min_chars_for_text_page": 20,
+    "fast_mode": false
+  }
+}

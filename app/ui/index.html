@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anonimizador</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="34" height="34">
+      <h1>Anonimizador</h1>
+    </div>
+
+    <div class="modes">
+      <div class="switch" role="radiogroup" aria-label="Tipo de anonimização">
+        <span class="switch-thumb" aria-hidden="true"></span>
+        <button role="radio" aria-checked="true" data-mode="total">Anonimização total</button>
+        <button role="radio" aria-checked="false" data-mode="pseudo">Pseudoanonimização</button>
+      </div>
+      <p class="mode-hint" id="modeHint">Cada dado vira um rótulo genérico, como <b>[PESSOA]</b>. Não dá para desfazer.</p>
+    </div>
+
+    <div class="top-right">
+      <div class="status" id="status" data-state="loading">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Preparando…</span>
+      </div>
+      <button class="icon-btn" id="btnSettings" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="desk">
+    <!-- Texto original -->
+    <section class="sheet" aria-labelledby="inTitle">
+      <div class="sheet-head">
+        <h2 id="inTitle">Seu texto</h2>
+        <div class="actions">
+          <button class="link" id="btnExample">Usar exemplo</button>
+          <button class="link" id="btnOpen" title="Ctrl+O">Abrir arquivo</button>
+          <button class="link" id="btnPdf" title="Ctrl+P">Anonimizar PDF</button>
+          <button class="link" id="btnClear">Limpar</button>
+        </div>
+      </div>
+
+      <div class="editor" id="editor">
+        <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+        <textarea id="input" spellcheck="false" autofocus
+          placeholder="Cole aqui um texto com dados pessoais: nomes, CPF, e-mails, telefones, endereços…"></textarea>
+        <div class="drop-hint" aria-hidden="true">Solte o arquivo para abrir</div>
+      </div>
+
+      <div class="sheet-foot">
+        <span id="inCount" class="muted">Você também pode arrastar um arquivo .txt ou .pdf para cá.</span>
+      </div>
+    </section>
+
+    <!-- Resultado -->
+    <section class="sheet result" aria-labelledby="outTitle">
+      <div class="sheet-head">
+        <h2 id="outTitle">Texto anonimizado</h2>
+        <div class="actions">
+          <button class="link" id="btnSave" title="Ctrl+S" disabled>Salvar arquivo</button>
+          <button class="primary" id="btnCopy" title="Ctrl+Shift+C" disabled>Copiar</button>
+        </div>
+      </div>
+
+      <div class="output" id="output" tabindex="0" aria-live="polite">
+        <div class="empty" id="empty">
+          <div class="empty-art" aria-hidden="true">
+            <span class="ln" style="width:72%"></span>
+            <span class="ln" style="width:28%"></span><span class="ln bar" style="width:22%"></span><span class="ln" style="width:30%"></span>
+            <span class="ln" style="width:44%"></span><span class="ln bar" style="width:30%"></span>
+            <span class="ln" style="width:58%"></span>
+          </div>
+          <p id="emptyText">O resultado aparece aqui enquanto você digita.</p>
+        </div>
+        <div class="doc" id="doc" hidden></div>
+      </div>
+
+      <div class="pdf-panel" id="pdfPanel" hidden aria-live="polite">
+        <div class="pdf-card">
+          <h3 id="pdfTitle">documento.pdf</h3>
+          <p id="pdfMessage">Abrindo o PDF…</p>
+          <div class="pdf-bar"><span id="pdfBar"></span></div>
+          <ul class="pdf-stats" id="pdfStats" hidden></ul>
+          <p class="pdf-warn" id="pdfWarn" hidden></p>
+          <div class="pdf-actions" id="pdfActions" hidden>
+            <button class="primary" id="btnPdfSave">Baixar PDF anonimizado</button>
+            <button class="link" id="btnPdfKey" hidden>Exportar chave</button>
+            <button class="link" id="btnPdfClose">Fechar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="key" id="key" hidden>
+        <div class="key-head">
+          <div>
+            <h3>Chave para reverter</h3>
+            <p class="muted">Quem tiver esta chave consegue recuperar os dados originais. Guarde em local seguro.</p>
+          </div>
+          <button class="link" id="btnKey">Exportar chave</button>
+        </div>
+        <div class="key-list" id="keyList"></div>
+      </div>
+
+      <div class="sheet-foot">
+        <span id="summary" class="muted">Nenhum texto ainda.</span>
+        <span id="slmBadge" class="slm-badge" hidden></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Configurações</h2>
+        <button class="link" id="btnSettingsClose" aria-label="Fechar">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <section class="set-section">
+          <h3>O que esconder</h3>
+          <p class="muted">Nomes, endereços, documentos (CPF, RG, CNH…) e contatos são sempre escondidos.</p>
+          <label class="check"><input type="checkbox" data-hide="credentials"> <span><b>Senhas e credenciais</b><small>senhas, PINs, tokens, chaves de API, usuários, códigos de segurança</small></span></label>
+          <label class="check"><input type="checkbox" data-hide="codes"> <span><b>Códigos e números internos</b><small>matrícula, prontuário, contrato, protocolo, pedido, CRM/OAB, chassi</small></span></label>
+          <label class="check"><input type="checkbox" data-hide="sensitive"> <span><b>Dados sensíveis</b><small>saúde, religião, etnia, orientação sexual, opinião política, sindicato</small></span></label>
+          <label class="check"><input type="checkbox" data-hide="financial"> <span><b>Valores financeiros</b><small>salário, renda, patrimônio, saldos</small></span></label>
+          <label class="check"><input type="checkbox" data-hide="location"> <span><b>Coordenadas geográficas</b><small>latitude e longitude</small></span></label>
+          <label class="check"><input type="checkbox" data-hide="other"> <span><b>Outros dados pessoais</b><small>estado civil, nacionalidade, gênero</small></span></label>
+        </section>
+
+        <section class="set-section">
+          <h3>IA local (Ollama)</h3>
+          <p class="muted">Um modelo de linguagem pequeno, rodando no seu computador, revisa o texto e encontra o que as regras não pegam, como doenças citadas no meio de uma frase. Deixa a análise mais lenta.</p>
+          <label class="check"><input type="checkbox" id="slmEnabled"> <span><b>Usar a IA local</b><small id="slmEnabledHint">Precisa do Ollama instalado e de um modelo baixado.</small></span></label>
+          <div class="field">
+            <label for="slmUrl">Endereço do Ollama</label>
+            <input id="slmUrl" type="text" spellcheck="false" placeholder="http://localhost:11434">
+            <p class="warn-line" id="slmRemote" hidden>Este endereço não é o seu computador: os textos serão enviados para essa máquina.</p>
+          </div>
+          <div class="field">
+            <label for="slmModel">Modelo</label>
+            <div class="row">
+              <input id="slmModel" type="text" list="slmModelList" spellcheck="false" placeholder="ex.: qwen2.5:3b">
+              <datalist id="slmModelList"></datalist>
+              <button class="link" id="btnSlmModels">Procurar modelos</button>
+              <button class="link" id="btnSlmTest">Testar</button>
+            </div>
+            <p class="muted small" id="slmResult">Sem o Ollama? Instale em ollama.com e rode no terminal: <code>ollama pull qwen2.5:3b</code></p>
+          </div>
+        </section>
+
+        <section class="set-section">
+          <h3>PDF</h3>
+          <label class="check"><input type="checkbox" id="pdfFast"> <span><b>Modo rápido</b><small>cerca de 2 vezes mais rápido, um pouco menos preciso com nomes</small></span></label>
+        </section>
+      </div>
+      <div class="modal-foot">
+        <button class="link" id="btnSettingsCancel">Cancelar</button>
+        <button class="primary" id="btnSettingsSave">Salvar</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="fileInput" accept=".txt,.md,.csv,.log,.json,text/plain" hidden>
+  <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
